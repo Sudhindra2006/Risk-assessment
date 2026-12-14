@@ -73,11 +73,11 @@ The `CreateBucket` event indicates that an Amazon S3 bucket creation operation o
 
 | Parameter | Observation |
 |---|---|
-| Event Time | November 23, 2026, 13:22:05 (UTC+05:30)|
+| Event Time |October 31, 2026, 10:27:36 (UTC+05:30)|
 | User Name | root|
 | Event Name | CreateBucket |
 | Event Source | s3.amazonaws.com |
-| AWS Region |ap-south-1 |
+| AWS Region |us-east-1 |
 | Read-only |false |
 | Error Code | - |
 | Activity | S3 bucket creation |
@@ -149,14 +149,14 @@ Compare the two CloudTrail events based on their audit information.
 
 | Parameter | Event 1 | Event 2 |
 |---|---|---|
-| Event Time | November 23, 2026, 13:22:05 (UTC+05:30) | November 23, 2026, 13:15:39 (UTC+05:30) |
+| Event Time |October 31, 2026, 10:27:36 (UTC+05:30) | December 09, 2026, 19:08:08 (UTC+05:30) |
 | User Name | root | root |
-| Event Name | CreateBucket | AutomatedDefaultVpCreation |
+| Event Name | CreateBucket | RunInstances |
 | Event Source | s3.amazonaws.com | ec2.amazonaws.com |
-| AWS Region | ap-south-1 | ap-south-1 |
+| AWS Region | us-east-1 |us-east-1 |
 | Read-only | false | false |
-| Error Code | - | - |
-| Activity | S3 bucket creation | Automated default VPC creation |
+| Error Code | - | Client.DryRunOperation |
+| Activity | S3 bucket creation | Create Instance |
 
 ---
 
@@ -190,8 +190,8 @@ Was the operation successful or did it generate an error?
 
 | Event Time | User | Event Name | Service | Region | Read-only | Result | Activity |
 |---|---|---|---|---|---|---|---|
-| November 23, 2026, 13:22:05 (UTC+05:30) | root | CreateBucket | Amazon S3 | ap-south-1 | false | Success (no error code recorded) | S3 bucket creation |
-| November 23, 2026, 13:15:39 (UTC+05:30) | root | AutomatedDefaultVpCreation | Amazon EC2 | ap-south-1 | false | Success (no error code recorded) | Automated default VPC creation|
+| October 31, 2026, 10:27:36 (UTC+05:30) | root | CreateBucket | Amazon S3 | us-east-1 | false | Success (no error code recorded) | S3 bucket creation |
+| December 09, 2026, 19:08:08 (UTC+05:30)| root | RunInstances | Amazon EC2 | us-east-1 | false | Client.DryRunOperation | Create Instance|
 
 
 ---
